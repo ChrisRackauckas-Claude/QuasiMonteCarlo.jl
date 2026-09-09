@@ -178,9 +178,9 @@ end
         @test variance[i] ≈ 1 / 12 rtol = 2 / sqrt(n)
     end
     @static if Sys.WORD_SIZE == 64
-    @test pvalue(SignedRankTest(eachrow(s)...)) > 0.0001
-
-    endend
+        @test pvalue(SignedRankTest(eachrow(s)...)) > 0.0001
+    end
+end
 
 @testset "LHS" begin
     lb = [0.0, 0.0]
@@ -198,9 +198,9 @@ end
         @test variance[i] ≈ 1 / 12 rtol = 2 / sqrt(n)
     end
     @static if Sys.WORD_SIZE == 64
-    @test pvalue(SignedRankTest(eachrow(s)...)) > 0.0001
-
+        @test pvalue(SignedRankTest(eachrow(s)...)) > 0.0001
     end
+
     # A LHS is a scrambled `(λ=1, t=0, m=1, s=d)`-net in base `n`
     # See Cororollary 17.1 of [Monte Carlo theory, methods, and examples](https://artowen.su.domains/mc/qmcstuff.pdf).
     @test istmsnet(s, λ = 1, t = 0, m = 1, s = d, base = n)
@@ -237,9 +237,9 @@ end
     sort!(vdc)
     for (i, j) in combinations(1:d, 2)
         @static if Sys.WORD_SIZE == 64
-        @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
-
-        end    end
+            @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
+        end
+    end
     @test istmsnet(s; λ = 1, t = power - d, m = power, s = d, base)
     for dim in sort.(eachrow(s))
         # all dimensions should be base-2 van der Corput
@@ -279,9 +279,9 @@ end
     end
     for (i, j) in combinations(1:d, 2)
         @static if Sys.WORD_SIZE == 64
-        @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
-
-        end    end
+            @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
+        end
+    end
     # test 5d stratification of first 3 primes
     power = 5
     for d in (2, 3, 5)
@@ -333,9 +333,9 @@ end
         end
         for (i, j) in combinations(1:d, 2)
             @static if Sys.WORD_SIZE == 64
-            @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
-
-            end        end
+                @test pvalue(SignedRankTest(s[i, :], s[j, :])) > 0.0001
+            end
+        end
     end
 end
 
